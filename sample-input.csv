@@ -1,0 +1,21 @@
+id,name,email,timestamp,value
+1,John Doe,john@example.com,2024-01-01T10:00:00Z,100.50
+2,Jane Smith,jane@example.com,2024-01-01T10:01:00Z,250.75
+3,Bob Johnson,bob@example.com,2024-01-01T10:02:00Z,75.00
+4,Alice Williams,alice@example.com,2024-01-01T10:03:00Z,320.25
+5,Charlie Brown,charlie@example.com,2024-01-01T10:04:00Z,180.50
+6,Diana Prince,diana@example.com,2024-01-01T10:05:00Z,95.30
+7,Edward Norton,edward@example.com,2024-01-01T10:06:00Z,410.00
+8,Fiona Apple,fiona@example.com,2024-01-01T10:07:00Z,55.75
+9,George Lucas,george@example.com,2024-01-01T10:08:00Z,290.50
+10,Helen Hunt,helen@example.com,2024-01-01T10:09:00Z,185.25
+11,Ivan Drago,ivan@example.com,2024-01-01T10:10:00Z,320.00
+12,Julia Roberts,julia@example.com,2024-01-01T10:11:00Z,140.50
+13,Kevin Hart,kevin@example.com,2024-01-01T10:12:00Z,225.75
+14,Laura Palmer,laura@example.com,2024-01-01T10:13:00Z,90.00
+15,Mike Tyson,mike@example.com,2024-01-01T10:14:00Z,375.25
+16,Nancy Drew,nancy@example.com,2024-01-01T10:15:00Z,160.00
+17,Oscar Wilde,oscar@example.com,2024-01-01T10:16:00Z,450.50
+18,Patricia Arquette,patricia@example.com,2024-01-01T10:17:00Z,110.75
+19,Quentin Tarantino,quentin@example.com,2024-01-01T10:18:00Z,280.00
+20,Rachel Green,rachel@example.com,2024-01-01T10:19:00Z,195.25

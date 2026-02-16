@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # Fan-Out Engine Application
+  fanout-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fanout-engine
+    environment:
+      - JAVA_OPTS=-Xmx512m -XX:+UseZGC --enable-preview
+    volumes:
+      - ./sample-input.csv:/app/sample-input.csv:ro
+      - ./sample-config.yaml:/app/sample-config.yaml:ro
+      - ./dlq:/app/dlq
+      - ./logs:/app/logs
+    depends_on:
+      - mock-rest-api
+    networks:
+      - fanout-network
+
+  # Mock REST API endpoint (optional — for integration testing)
+  mock-rest-api:
+    image: hashicorp/http-echo:latest
+    container_name: mock-rest-api
+    command: ["-text=OK", "-listen=:8080"]
+    ports:
+      - "8080:8080"
+    networks:
+      - fanout-network
+
+  # Optional: Apache Kafka for message queue testing
+  # zookeeper:
+  #   image: confluentinc/cp-zookeeper:7.6.0
+  #   container_name: zookeeper
+  #   environment:
+  #     ZOOKEEPER_CLIENT_PORT: 2181
+  #   networks:
+  #     - fanout-network
+
+  # kafka:
+  #   image: confluentinc/cp-kafka:7.6.0
+  #   container_name: kafka
+  #   depends_on:
+  #     - zookeeper
+  #   ports:
+  #     - "9092:9092"
+  #   environment:
+  #     KAFKA_BROKER_ID: 1
+  #     KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+  #     KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+  #   networks:
+  #     - fanout-network
+
+  # Optional: Apache Cassandra for wide-column DB testing
+  # cassandra:
+  #   image: cassandra:5.0
+  #   container_name: cassandra
+  #   ports:
+  #     - "9042:9042"
+  #   environment:
+  #     - CASSANDRA_CLUSTER_NAME=fanout-cluster
+  #   networks:
+  #     - fanout-network
+
+networks:
+  fanout-network:
+    driver: bridge

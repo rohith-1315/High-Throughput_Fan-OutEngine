@@ -1,0 +1,55 @@
+# Sample Configuration for Distributed Data Fan-Out Engine
+
+source:
+  filePath: "sample-input.csv"
+  format: "CSV"
+
+sinks:
+  - type: "REST_API"
+    endpoint: "http://localhost:8080/api/records"
+    rateLimit: 50
+    transformFormat: "JSON"
+    errorRate: 0.02
+    minLatencyMs: 10
+    maxLatencyMs: 50
+
+  - type: "GRPC"
+    endpoint: "localhost:9090"
+    rateLimit: 100
+    transformFormat: "PROTOBUF"
+    errorRate: 0.01
+    minLatencyMs: 5
+    maxLatencyMs: 30
+
+  - type: "MESSAGE_QUEUE"
+    endpoint: "localhost:9092"
+    rateLimit: 200
+    transformFormat: "XML"
+    errorRate: 0.005
+    minLatencyMs: 2
+    maxLatencyMs: 10
+
+  - type: "WIDE_COLUMN_DB"
+    endpoint: "localhost:9042"
+    rateLimit: 1000
+    transformFormat: "AVRO"
+    errorRate: 0.002
+    minLatencyMs: 1
+    maxLatencyMs: 5
+
+concurrency:
+  virtualThreads: true
+  queueCapacity: 10000
+  offerTimeoutMs: 5000
+
+resilience:
+  maxRetries: 3
+  retryBackoffMs: 100
+  retryBackoffMultiplier: 2
+  maxRetryBackoffMs: 5000
+
+observability:
+  metricsIntervalSeconds: 5
+
+dlq:
+  outputPath: "dlq/failed-records.jsonl"
